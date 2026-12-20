@@ -73,7 +73,7 @@ export default function App() {
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-white to-emerald-300">
-                Move Clash
+                Move Orbit
               </h1>
               <p className="text-[11px] sm:text-xs text-slate-400">
                 <span className="inline-block px-2 py-0.5 rounded-full bg-slate-800 text-indigo-300 font-semibold mr-1.5">
