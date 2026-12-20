@@ -59,7 +59,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col items-center justify-center p-3 sm:p-6 bg-game-arena overflow-hidden">
+    <div className="relative min-h-screen w-full flex flex-col items-center justify-start sm:justify-center px-3 py-5 sm:p-6 bg-game-arena overflow-hidden">
       {/* Subtle decorative orbit ring */}
       <div className="pointer-events-none absolute w-[520px] h-[520px] sm:w-[700px] sm:h-[700px] rounded-full border border-indigo-500/10" />
 
@@ -149,12 +149,15 @@ export default function App() {
             {moves.map((move, idx) => {
               const isUserPick = userIndex === idx;
               const isCompPick = result !== null && compIndex === idx;
+              const isLastOdd = moves.length % 2 === 1 && idx === moves.length - 1;
               return (
                 <button
                   key={idx}
                   disabled={result !== null}
                   onClick={() => handlePlayerMove(idx)}
                   className={`relative flex items-center justify-center py-4 px-3 rounded-2xl font-bold text-xs sm:text-sm md:text-base border transition-all duration-200 cursor-pointer disabled:cursor-default ${
+                    isLastOdd ? "col-span-2 sm:col-span-1" : ""
+                  } ${
                     isUserPick
                       ? "bg-gradient-to-br from-indigo-600 to-indigo-700 border-indigo-300 text-white shadow-lg shadow-indigo-500/40 -translate-y-0.5"
                       : isCompPick
